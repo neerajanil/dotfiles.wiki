@@ -1,13 +1,13 @@
 Some of the complexity here is due to the fact that we want to start the bash inside the devcontainer with a set of start up commands. In this case, we want to activate a python virtual environment and cd into that folder. If all you want is to start a bash inside devcontainer, this much simpler command will suffice
 
 ```bash
-C:\\Windows\\system32\\wsl.exe -e bash -li -c "cd ~/repos/helix/ && devcontainer exec --workspace-folder . '/bin/bash'
+C:\\Windows\\system32\\wsl.exe -e bash -li -c "cd ~/repos/myrepo/ && devcontainer exec --workspace-folder . '/bin/bash'
 ```
 
 
 # Full Command
 ```bash
-C:\\Windows\\system32\\wsl.exe -e bash -li -c "cd ~/repos/helix/ && devcontainer exec --workspace-folder . '/bin/bash' '-c' '/bin/bash --init-file <(echo \"source ~/.bashrc;source ~/my/python/venv/bin/activate;cd /my/python/repo\")'"
+C:\\Windows\\system32\\wsl.exe -e bash -li -c "cd ~/repos/myrepo/ && devcontainer exec --workspace-folder . '/bin/bash' '-c' '/bin/bash --init-file <(echo \"source ~/.bashrc;source /workspaces/myrepo/venv/bin/activate;cd /workspaces/myrepo\")'"
 ```
 
 # How it works
@@ -21,7 +21,7 @@ In wsl, use -e to to start a bash program, use -li to ensure .bashrc is loaded u
 ## Layer 2: In wsl injecting into dev container
 
 ```bash
-cd ~/repos/helix/ && devcontainer exec --workspace-folder . '/bin/bash' '-c' 'command to run inside devcontainer'
+cd ~/repos/myrepo/ && devcontainer exec --workspace-folder . '/bin/bash' '-c' 'command to run inside devcontainer'
 ```
 Now inside wsl, cd to the repo AND use devcontainer exec , use --workspace-folder to indicate location of workspace
   Then provide multiple strings, first string is the command, subsequent strings are the arguments
@@ -33,10 +33,10 @@ Now inside wsl, cd to the repo AND use devcontainer exec , use --workspace-folde
 We are now executing a command inside devcontainer, we use one more layer of bash so that we can provide an --init-file, this cannot be done directly because the init file is provided using pipes and **devcontainer exec** command only supports arguments not pipes, so it has to be wrapped in a bash
 
 ```bash
-/bin/bash --init-file <(echo "source ~/.bashrc;source ~/my/python/venv/bin/activate;cd /my/python/repo")
+/bin/bash --init-file <(echo "source ~/.bashrc;source /workspaces/myrepo/venv/bin/activate;cd /workspaces/myrepo")
 ```
 
 This command initializes a bash with the following commands
 - `source ~/.bashrc`
-- `source ~/my/python/venv/bin/activate`
-- `cd /my/python/repo`
+- `source /workspaces/myrepo/venv/bin/activate`
+- `cd /workspaces/myrepo`
