@@ -1,7 +1,7 @@
 Some of the complexity here is due to the fact that we want to start the bash inside the devcontainer with a set of start up commands. In this case, we want to activate a python virtual environment and cd into that folder. If all you want is to start a bash inside devcontainer, this much simpler command will suffice
 
 ```bash
-C:\\Windows\\system32\\wsl.exe -e bash -li -c "cd ~/repos/myrepo/ && devcontainer exec --workspace-folder . '/bin/bash'
+C:\\Windows\\system32\\wsl.exe -e bash -li -c "cd ~/repos/myrepo/ && devcontainer exec --workspace-folder . '/bin/bash'"
 ```
 
 
